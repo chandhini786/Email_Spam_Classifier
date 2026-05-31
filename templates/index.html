@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Spam Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<!-- 🔥 IMPORTANT LINE: background changes based on prediction -->
+<body class="{% if prediction|lower == 'spam' %}spam{% elif prediction|lower == 'ham' %}ham{% endif %}">
+
+<div class="container">
+    <div class="card">
+
+        <h1>📧 Email Spam Classifier</h1>
+        <p class="subtitle">
+            Trained on 5,500+ real emails using <b>TF-IDF + Naive Bayes</b>
+        </p>
+
+        <form action="/predict" method="POST">
+            <textarea
+                name="message"
+                placeholder="Paste your email text here..."
+                required>{{ request.form.message if request.form.message }}</textarea>
+
+            <button type="submit">Check Email</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {{ prediction|lower }}">
+                {% if prediction|lower == 'ham' %}
+                    ✅ NOT SPAM (HAM)
+                {% else %}
+                    ❌ SPAM
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <p class="footer">Machine Learning • Flask • Python</p>
+    </div>
+</div>
+
+</body>
+</html>
